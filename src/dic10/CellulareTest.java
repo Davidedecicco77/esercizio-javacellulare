@@ -38,11 +38,13 @@ public class CellulareTest {
 				gestTariffa.impostaTariffa(tariffa);
 				break;
 			case 3:
+				if (gestChiamate.puoChiamare()) {
 				System.out.print("Numero da chiamare: ");
 				String numero = input.next();
 				System.out.print("Minuti di durata: ");
 				int minuti = input.nextInt();
 				gestChiamate.chiama(numero, minuti);
+				}
 				break;
 			case 4: 
 				gestCredito.visualizzaCredito();
@@ -59,6 +61,7 @@ public class CellulareTest {
 				
 			default:
 				System.out.println("Scelta non valida");
+				System.exit(0);
 			}
 			
 		} while (scelta != 7);

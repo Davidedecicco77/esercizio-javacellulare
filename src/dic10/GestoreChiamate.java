@@ -7,22 +7,27 @@ public class GestoreChiamate {
 		this.cell = cell;
 	}
 	
-	public void chiama(String numero, int minuti) {
+	public boolean puoChiamare() {
 		if (cell.getCredito() <= 0) {
 			System.out.println("SMS: Credito insufficiente, non puoi effettuare la chiamata");
-			return;
+			return false;
 		}
 		
 		if (cell.getTariffa() <= 0) {
 			System.out.println("SMS: Tariffa non impostata, imposta prima la tariffa.");
-			return;
+			return false;
 		}
+		
+		return true;
+	}
+	
+	public void chiama(String numero, int minuti) {
 		
 		double costo = (minuti * cell.getTariffa()) / 100;
 		System.out.println("Stai chiamando " + numero + "...");
 		
 		if (costo > cell.getCredito()) {
-			System.out.println("SMS: Credito insfficente, chiamata interrotta");
+			System.out.println("SMS: Credito insufficente, chiamata interrotta");
 			cell.setCredito(0);
 		}else {
 			cell.setCredito(cell.getCredito() - costo);
