@@ -1,24 +1,28 @@
 package dic10;
 
 public class Cellulare {
-	private double  creditoDisponibile = 2;
-	private int chiamateEffettuate;
+	private double  credito;
 	private double tariffa;
+	private int chiamate;
+	
+	public Cellulare() {
+		
+	}
 	
 	public double getCredito() {
-		return creditoDisponibile;
+		return credito;
 	}
 	
 	public void setCredito(double credito) {
-		this.creditoDisponibile = credito;
+		this.credito = credito;
 	}
 	
 	public int getChiamate() {
-		return chiamateEffettuate;
+		return chiamate;
 	}
 	
 	public void setChiamate(int chiamate) {
-		this.chiamateEffettuate = chiamate;
+		this.chiamate = chiamate;
 	}
 	
 	public double getTariffa() {
