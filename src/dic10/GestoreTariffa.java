@@ -7,8 +7,13 @@ public class GestoreTariffa {
 		this.cell = cell;
 	}
 	
-	public void impostaTariffa(double nuovaTariffa) {
-		cell.setTariffa(nuovaTariffa);
-		System.out.println("Tariffa impostata: " + nuovaTariffa + " centesimi/minuto");
+	public void impostaTariffa(double tariffa) {
+		
+		if (tariffa <= 0) {
+			System.out.println("SMS: Tariffa non valida");
+			return;
+		}
+		cell.setTariffa(tariffa);
+		System.out.println("Tariffa impostata: " + tariffa + " centesimi/minuto");
 	}
 }
