@@ -57,11 +57,11 @@ public class CellulareTest {
 				break;
 			case 7:
 				System.out.print("Cellulare spento");
+				System.exit(0);
 				break;
 				
 			default:
 				System.out.println("Scelta non valida");
-				System.exit(0);
 			}
 			
 		} while (scelta != 7);
